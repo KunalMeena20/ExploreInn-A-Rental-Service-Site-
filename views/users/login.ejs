@@ -1,0 +1,31 @@
+<% layout("/layouts/boilerplate.ejs") %>
+<% if(success && success.length) { %>
+    <div class="alert alert-success alert-dismissible fade show col-6 offset-3" role="alert">
+        <%= success %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<% }%>
+<% if(error && error.length) { %>
+    <div class="alert alert-danger alert-dismissible fade show col-6 offset-3" role="alert">
+        <%= error %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<% }%>
+<body>
+    <h1 class="col-6 offset-4 mt-5"> Login on ExploreInn</h1>
+    <div class="row mt-5">
+        <div class="col-6 offset-3">
+            <form action="/login" method="post" class="needs-validation" novalidate>
+                <div class="mb-3 mt-5">
+                    <input id="username" name="username" placeholder="Username" class="form-control" required>
+                    <div class="invalid-feedback">Enter your Username</div>
+                </div> 
+                <div class="mt-4">
+                    <input id="password" type="password" name="password" placeholder="Password" class="form-control" required>
+                    <div class="invalid-feedback">Enter your Password</div>
+                </div>
+                <button class="btn btn-success signup-btn col-12 mt-4">Login</button>
+            </form>
+        </div>
+    </div>
+</body>

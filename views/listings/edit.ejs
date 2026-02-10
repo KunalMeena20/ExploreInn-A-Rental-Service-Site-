@@ -1,0 +1,55 @@
+<% layout("/layouts/boilerplate.ejs") %>
+<% if(success && success.length) { %>
+    <div class="alert alert-success alert-dismissible fade show col-6 offset-3" role="alert">
+        <%= success %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<% }%>
+<% if(error && error.length) { %>
+    <div class="alert alert-danger alert-dismissible fade show col-6 offset-3" role="alert">
+        <%= error %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<% }%>
+<body>
+    <div class="row mt-4">
+        <div class="col-8 offset-2">
+            <h3>Edit your Entry:</h3>
+            <form method="POST" action="/listing/<%= listing._id %>?_method=PUT" class="needs-validation" novalidate enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title:</label>
+                    <input id="title" name="listing[title]" value="<%= listing.title %>" class="form-control" required>
+                    <div class="invalid-feedback">Please give a Title name</div>
+                </div>
+                <div class="mb-3">
+                    <label for="desc" class="form-label">Description:</label>
+                    <textarea id="desc" name="listing[description]" rows="3" cols="40" class="form-control" required><%= listing.description%></textarea>
+                    <div class="invalid-feedback">Please give a proper Description</div>
+                </div>
+                <div class="mb-3">
+                    <label for="image" class="form-label">Upload New Image:</label>
+                    <input name="listing[image]" id="image" type="file" class="form-control">
+                </div>
+                <div class="row">
+                    <div class="mb-3 col-md-4">
+                        <label for="price" class="form-label">Price:</label>
+                        <input id="price" name="listing[price]" value="<%= listing.price %>" class="form-control" type="number" required>
+                        <div class="invalid-feedback">Please give a valid Price</div>
+                    </div>
+                    <div class="mb-3 col-md-8">
+                        <label for="country" class="form-label">Country:</label>
+                        <input id="country" name="listing[country]" value="<%= listing.country %>" class="form-control" required>
+                        <div class="invalid-feedback">Please give a Country name</div>
+                    </div>
+                </div>
+                <div class="mb-3 ">
+                    <label for="city" class="form-label">Location:</label>
+                    <input id="city" name="listing[location]" value="<%= listing.location %>" class="form-control" required>
+                    <div class="invalid-feedback">Please give a Location</div>
+                </div>
+                
+                <button class="btn add-btn mt-3">Confirm</button>
+            </form>
+        </div>
+    </div>
+</body>

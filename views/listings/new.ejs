@@ -1,0 +1,43 @@
+<% layout("/layouts/boilerplate.ejs") %>
+<body>
+    <div class="row mt-4">
+        <div class="col-8 offset-2">
+            <h3>Register Your Property</h3>
+            <form method="POST" action="/listing" novalidate class="needs-validation" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title:</label>
+                    <input id="title" name="listing[title]" placeholder="Add a title" class="form-control" required>
+                    <div class="invalid-feedback">Please give a Title name</div>
+                </div>
+                <div class="mb-3">
+                    <label for="desc" class="form-label">Description:</label>
+                    <textarea id="desc" name="listing[description]" placeholder="Add a description" rows="3" cols="40" class="form-control" required></textarea>
+                    <div class="invalid-feedback">Please give a proper Description</div>
+                </div>
+                <div class="mb-3">
+                    <label for="image" class="form-label">Upload Image:</label>
+                    <input name="listing[image]" id="image" type="file" class="form-control" required>
+                    <div class="invalid-feedback">Please upload an image</div>
+                </div>
+                <div class="row">
+                    <div class="mb-3 col-md-4">
+                        <label for="price" class="form-label">Price:</label>
+                        <input id="price" name="listing[price]" placeholder="2500" type="number" class="form-control" required>
+                        <div class="invalid-feedback">Please give a valid Price</div>
+                    </div>
+                    <div class="mb-3 col-md-8">
+                        <label for="country" class="form-label">Country:</label>
+                        <input id="country" name="listing[country]" class="form-control" placeholder="India" required>
+                    <div class="invalid-feedback">Please give a Country name</div>
+                </div>
+                </div>
+                <div class="mb-3">
+                    <label for="city" class="form-label">Location:</label>
+                    <input id="city" name="listing[location]" class="form-control" placeholder="Gurgaon, Haryana" required>
+                    <div class="invalid-feedback">Please give a Location</div>
+                </div>
+                <button class="btn add-btn mt-3">Add</button>
+            </form>
+        </div>
+    </div>
+</body>
