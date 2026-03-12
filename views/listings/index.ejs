@@ -68,6 +68,7 @@
             </div>
         </div>
     </div>
+    <% if(allListing.length) {%>
     <div class="cnt mt-4 mb-4">
         <!-- <h2>Houses You can Rent!</h2> -->
         <div class="row row-cols-lg-4 row-cols-md-2 row-cols-sm-1 mt-4">
@@ -88,5 +89,8 @@
             <% } %>
         </div>
     </div>
+    <% } else{%>
+        <div class="no-result"><p>No result found. Please enter a valid Location...</p></div>
+    <% } %>
 </body>
 

@@ -121,3 +121,10 @@ module.exports.deleteListing = async(req, res) => {
     req.flash("success", "Listing Deleted!");
     res.redirect("/listing");
 };
+
+//Search Route 
+module.exports.searchListing = async(req, res) => {
+    let {search} = req.query;
+    let allListing = await ListingData.find({location: { $regex: search, $options: "i" }});
+    res.render("./listings/index.ejs", {allListing});
+}

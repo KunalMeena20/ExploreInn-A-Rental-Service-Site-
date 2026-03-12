@@ -19,19 +19,19 @@
 </script>   
 <body>
     <div class="row mt-4">
-        <div class="col-8 offset-2 mb-4">
+        <div class="col-12 col-md-8 offset-md-2 mb-4">
             <h3>
                 <%= listing.title %>
             </h3>
         </div>
-            <div class="card col-8 offset-2 get-card listing-card listing-card-get">
+            <div class="card col-12 col-md-8 offset-md-2 get-card listing-card listing-card-get">
                 <img src="<%= listing.image.url %>" class="card-img-top show-img mb-2 listing-img" alt="house-image">
                 <div class="card-body">
-                    <p class="card-text"><b>@<%= listing.owner.username %></b></p>
-                    <p class="card-text"><%= listing.description %></p><br>
-                    <p class="card-text">&#8377; <%= listing.price.toLocaleString("en-IN") %></p><br>
-                    <p class="card-text"> <%= listing.location %></p><br>
-                    <p class="card-text"><%= listing.country %></p>
+                    <p class="card-text"><b>Hosted by @<%= listing.owner.username %></b></p>
+                    <p class="card-text"><b>About the Property:- </b><%= listing.description %></p><br>
+                    <p class="card-text"><b>Price:-</b> &#8377; <%= listing.price.toLocaleString("en-IN") %></p><br>
+                    <p class="card-text"><b>Location:-</b>  <%= listing.location %></p><br>
+                    <p class="card-text"><b>Country:-</b> <%= listing.country %></p>
                 </div>
             </div>
             <br>
@@ -45,7 +45,7 @@
             </form>
         </div>
         <% } %>
-        <div class="col-8 offset-2 mb-4">
+        <div class="col-12 col-md-8 offset-md-2 mb-4">
             <hr class="line">
             <% if(currUser) { %>
                 <h4>Leave a Review</h4>
@@ -94,7 +94,7 @@
                 </div>
             <% } %>
         </div>
-        <div class="col-8 offset-2 mb-4">
+        <div class="col-12 col-md-8 offset-md-2 mb-4">
             <h4>Where you'll be</h4><br>
             <div id="map"></div>
         </div>
